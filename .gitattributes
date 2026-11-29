@@ -1,2 +1,4 @@
 # 上游源码树原样封存：禁止行尾转换与文本归一化
+# 注：lib/lwip/lwip 与 lib/mbedtls/external/mbedtls 自带 .gitattributes（上游原样），
+# 那两处的 text 规则层级更深、优先级更高；仓库内仍按 LF 存储，与上游 tarball 一致。
 * -text
