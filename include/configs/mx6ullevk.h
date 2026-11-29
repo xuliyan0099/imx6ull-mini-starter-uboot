@@ -37,4 +37,14 @@
 #define CFG_FEC_ENET_DEV		1
 #endif
 
+
+#ifdef CONFIG_VIDEO
+/*
+ * i.MX6ULL/6UL 的 LCDIF 控制器寄存器基址。
+ * drivers/video/mxsfb.c 直接用 MXS_LCDIF_BASE 访问寄存器，而 arch-mx6/imx-regs.h
+ * 只给了 MX6UL_LCDIF1_BASE_ADDR，没有这层映射，开 CONFIG_VIDEO_MXS 就编译不过：
+ *   error: 'MXS_LCDIF_BASE' undeclared
+ */
+#define MXS_LCDIF_BASE		MX6UL_LCDIF1_BASE_ADDR
+#endif
 #endif
